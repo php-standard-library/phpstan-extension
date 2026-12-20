@@ -17,6 +17,12 @@ class PslTypeSpecifyingExtensionTest extends TypeInferenceTestCase
 	public function dataFileAsserts(): iterable
 	{
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/filter.php');
+
+		if (!InstalledVersions::satisfies(new VersionParser(), 'phpstan/phpstan', '>=2.1.18')) {
+			return;
+		}
+
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/variance.php');
 	}
 
 	/**
